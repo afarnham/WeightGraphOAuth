@@ -1,0 +1,4 @@
+WITHINGS_CLIENT_ID=your_withings_client_id
+WITHINGS_CLIENT_SECRET=your_withings_client_secret
+WITHINGS_REDIRECT_URI=https://your-worker-subdomain.workers.dev/oauth/callback
+WEBHOOK_SHARED_SECRET=optional_shared_secret
