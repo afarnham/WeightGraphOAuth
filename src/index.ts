@@ -49,37 +49,38 @@ export default {
       }
 
       const url = new URL(request.url);
-      const path = url.pathname;
+      const path = normalizePath(url.pathname);
+      const method = request.method === "HEAD" ? "GET" : request.method;
 
-      if (path === "/health" && request.method === "GET") {
+      if (path === "/health" && method === "GET") {
         return json({ ok: true, service: "weightgraph-oauth" });
       }
 
-      if (path === "/oauth/start" && request.method === "GET") {
+      if (path === "/oauth/start" && method === "GET") {
         return handleOAuthStart(request, env);
       }
 
-      if (path === "/oauth/callback" && request.method === "GET") {
+      if (path === "/oauth/callback" && method === "GET") {
         return handleOAuthCallback(request, env);
       }
 
-      if (path === "/oauth/link/complete" && request.method === "POST") {
+      if (path === "/oauth/link/complete" && method === "POST") {
         return handleLinkComplete(request, env);
       }
 
-      if (path === "/api/withings/connection" && request.method === "GET") {
+      if (path === "/api/withings/connection" && method === "GET") {
         return handleConnectionStatus(request, env);
       }
 
-      if (path === "/api/withings/measurements" && request.method === "GET") {
+      if (path === "/api/withings/measurements" && method === "GET") {
         return handleGetMeasurements(request, env);
       }
 
-      if (path === "/api/withings/notify" && request.method === "POST") {
+      if (path === "/api/withings/notify" && method === "POST") {
         return handleNotify(request, env);
       }
 
-      if (path === "/webhooks/withings" && request.method === "POST") {
+      if (path === "/webhooks/withings" && method === "POST") {
         return handleWithingsWebhook(request, env);
       }
 
@@ -139,6 +140,10 @@ async function handleOAuthCallback(request: Request, env: Env): Promise<Response
   const state = url.searchParams.get("state")?.trim();
   const code = url.searchParams.get("code")?.trim();
   const authError = url.searchParams.get("error")?.trim();
+
+  if (!state && !code && !authError) {
+    return withCors(new Response("Withings OAuth callback endpoint is reachable.", { status: 200 }));
+  }
 
   if (!state) {
     return json({ error: "Missing state" }, 400);
@@ -560,6 +565,13 @@ function isSafeClientRedirect(uri: string): boolean {
 
 function nowSeconds(): number {
   return Math.floor(Date.now() / 1000);
+}
+
+function normalizePath(path: string): string {
+  if (path.length > 1 && path.endsWith("/")) {
+    return path.slice(0, -1);
+  }
+  return path;
 }
 
 function randomUrlSafe(byteLength: number): string {
