@@ -1,25 +1,25 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "weightgraph-oauth",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-02-26",
-  "observability": {
-    "enabled": true
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "weightgraph_oauth",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
-    }
-  ],
-  "vars": {
-    "WITHINGS_AUTH_BASE": "https://account.withings.com/oauth2_user/authorize2",
-    "WITHINGS_TOKEN_URL": "https://wbsapi.withings.net/v2/oauth2",
-    "WITHINGS_MEASURE_URL": "https://wbsapi.withings.net/measure",
-    "WITHINGS_NOTIFY_URL": "https://wbsapi.withings.net/notify",
-    "WITHINGS_SCOPE": "user.info,user.metrics",
-    "OAUTH_STATE_TTL_SECONDS": "600",
-    "IOS_LINK_CODE_TTL_SECONDS": "180"
-  }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "weightgraphoauth",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-02-26",
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "weightgraph_oauth",
+			"database_id": "6aa4f252-6ad8-4e4b-a40f-2920185025cb"
+		}
+	],
+	"vars": {
+		"WITHINGS_AUTH_BASE": "https://account.withings.com/oauth2_user/authorize2",
+		"WITHINGS_TOKEN_URL": "https://wbsapi.withings.net/v2/oauth2",
+		"WITHINGS_MEASURE_URL": "https://wbsapi.withings.net/measure",
+		"WITHINGS_NOTIFY_URL": "https://wbsapi.withings.net/notify",
+		"WITHINGS_SCOPE": "user.info,user.metrics",
+		"OAUTH_STATE_TTL_SECONDS": "600",
+		"IOS_LINK_CODE_TTL_SECONDS": "180"
+	}
 }
